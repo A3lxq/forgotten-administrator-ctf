@@ -17,6 +17,13 @@ See `player-material/` for what participants receive, and `instructor-material/`
 for the build, solution, scoring, and reset documentation (keep this directory
 off any player-facing host).
 
+## Running it
+
+Two options, same app/flags/vulnerabilities either way:
+
+- **VM / OVA** (primary, most realistic): see [`SETUP.md`](SETUP.md).
+- **Docker** (faster to stand up locally): see [`DOCKER.md`](DOCKER.md).
+
 ## Setting this up
 
 **Start with [`SETUP.md`](SETUP.md)** — a complete, start-to-finish guide:
