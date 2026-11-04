@@ -1,5 +1,15 @@
 # The Forgotten Administrator
 
+![banner](banner.jpeg)
+
+**Difficulty: Intermediate-equivalent.** A standalone box — not part of
+[The Halcyon Protocol](https://github.com/A3lxq?tab=repositories&q=synnefo-)
+series (different fictional universe, Synnefo Academy rather than Halcyon
+Dynamics), but ranked on the same scale: comparable depth to that
+series' Intermediate tier, spanning OSINT, file-metadata forensics,
+git-history archaeology, applied cryptography, web enumeration/IDOR,
+credential-reuse SSH, and Linux privilege escalation.
+
 A single-machine, story-driven cybersecurity CTF for **Synnefo Academy**, built for
 authorized, isolated classroom use.
 
