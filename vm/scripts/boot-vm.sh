@@ -45,7 +45,7 @@ qemu-system-x86_64 \
   -smp 2 \
   -drive file="$DISK",if=virtio,format=qcow2 \
   -drive file="$SEED",if=virtio,format=raw \
-  -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:8080-:8000 \
+  -netdev passt,id=net0,path=/usr/bin/passt,tcp-ports=2222:22,tcp-ports=8080:8000 \
   -device virtio-net-pci,netdev=net0 \
   -display none \
   -serial file:"$LOG" \
