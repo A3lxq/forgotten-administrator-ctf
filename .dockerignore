@@ -1,0 +1,9 @@
+# This Dockerfile only COPYs app/ and challenge-data/ (never the repo
+# root), so everything else (instructor-material/, vm/, dashboard*/,
+# banner.jpeg, etc.) is already excluded from the image simply by not
+# being named in a COPY instruction. The entries below just keep
+# previously-generated local junk out of the two trees that ARE copied.
+app/.venv
+app/**/__pycache__
+app/instance
+app/.pytest_cache
