@@ -56,6 +56,26 @@ install -m 644 /opt/skel/admin-README.txt /home/admin/README.txt
 chmod 750 /home/admin /home/admin/evidence /home/admin/flags
 chown -R admin:admin /home/admin
 
+echo "[entrypoint] Placing Stage 4/5 flag artifacts (baked in at build time -- see Dockerfile)"
+# Same placement vm/scripts/deploy-flags.sh does over SSH onto the VM,
+# just locally: admin's evidence/flags dirs already exist above, but
+# /root doesn't get its own mkdir -- it's root's real home directory.
+cp -a /opt/flag-staging/admin-evidence/. /home/admin/evidence/
+cp -a /opt/flag-staging/admin-flags/. /home/admin/flags/
+cp -a /opt/flag-staging/root/. /root/
+# `cp -a src/. dst/` also copies src's own mode onto the pre-existing
+# dst directory (same gotcha deploy-flags.sh's own comment documents
+# for `rsync -a` loosening /root the same way) -- re-assert all three
+# directories' modes explicitly rather than trust the copy left them
+# alone. Confirmed empirically: without this, evidence/flags silently
+# end up world-readable 755 and /root ends up group/other-readable.
+chown -R admin:admin /home/admin/evidence /home/admin/flags
+chmod 750 /home/admin/evidence /home/admin/flags
+chmod 640 /home/admin/evidence/* /home/admin/flags/*
+chown root:root /root/final_evidence.enc /root/old_evidence.enc /root/root_note.txt
+chmod 600 /root/final_evidence.enc /root/old_evidence.enc /root/root_note.txt
+chmod 700 /root
+
 echo "[entrypoint] Planting a troll file in john's home directory (pure flavor -- no flag)"
 mkdir -p /home/john
 install -m 644 /opt/skel/john-IMPORTANT_README.txt /home/john/IMPORTANT_README.txt

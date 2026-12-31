@@ -54,6 +54,33 @@ RUN mkdir -p ${APP_DIR}/public-data \
     && find ${APP_DIR}/public-data -type f -exec chmod 644 {} + \
     && rm -rf /opt/build
 
+# --- Stage 4/5 flag artifacts (admin evidence/flags, root's final
+#     artifact). scripts/author_flags.py normally writes these into
+#     vm/flag-staging/ (gitignored) for vm/scripts/deploy-flags.sh to
+#     push onto a long-lived VM over SSH -- there was no equivalent
+#     step here, so this Docker image shipped with empty
+#     /home/admin/evidence and /home/admin/flags (entrypoint.sh just
+#     mkdir -p'd them) and never touched /root at all: flags 4 and 5
+#     (350 of 800 total points) had nothing to find. Only
+#     build_stage4_and_5_artifacts() is called here, not the script's
+#     full main() -- that function reads only the static GENUINE/
+#     DECOYS dicts (no dependency on the stage1-3 builders' side
+#     effects), so this can't touch the already-committed stage1-3
+#     challenge-data/ this image copies in verbatim above. Baked in at
+#     build time since every flag here is a static literal by design
+#     (this box predates the platform's per-team HMAC flag scheme),
+#     so there's nothing per-instance to compute at container start --
+#     docker/entrypoint.sh (see below) only needs to place these with
+#     the right ownership once the admin/root home dirs exist. ------
+COPY scripts/ /opt/flagbuild/scripts/
+COPY challenge-data/tools/flagcrypto.py /opt/flagbuild/challenge-data/tools/flagcrypto.py
+RUN ${VENV}/bin/python3 -c "\
+import sys; sys.path.insert(0, '/opt/flagbuild/scripts'); \
+import author_flags; \
+author_flags.build_stage4_and_5_artifacts()" \
+    && mv /opt/flagbuild/vm/flag-staging /opt/flag-staging \
+    && rm -rf /opt/flagbuild
+
 # --- honeypot login shell (verbatim from vm/scripts/remote-provision.sh) -
 COPY docker/cmatrix-trap.sh /usr/local/sbin/cmatrix-trap.sh
 RUN chmod 755 /usr/local/sbin/cmatrix-trap.sh \
